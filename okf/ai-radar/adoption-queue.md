@@ -2,7 +2,7 @@
 type: Queue
 title: AI Radar — adoption queue
 description: Findings that should change this repo, with status. The routine's Adopt step reads and updates this file; the user approves/rejects by editing status.
-timestamp: 2026-11-10T00:00:00Z
+timestamp: 2026-11-17T00:00:00Z
 ---
 
 # Adoption queue
@@ -128,6 +128,20 @@ the user. To approve or reject, change `status:` and optionally add `reason:`.
 - class: C
 - source: [harness/claude-code-nov2026-updates](/harness/claude-code-nov2026-updates.md)
 - what: Claude Code 2.1.319 ends self-paced /loop when a turn does not reschedule. If any local loop/until workflow relied on that, set `CLAUDE_CODE_LOOP_KEEPALIVE=1` in settings env (settings.json is off-limits to the routine).
+- revisit_if: n/a.
+
+### Claude Code 2.1.325/2.1.326 permission and hook changes
+- status: proposed
+- class: C
+- source: [harness/claude-code-nov2026-updates](/harness/claude-code-nov2026-updates.md)
+- what: (1) Scheduled tasks and `/loop` now ask before running a skill with `allowed-tools` or hooks; unattended routines may stall unless `Skill(name)` is in `permissions.allow`. (2) Sandboxed Bash no longer auto-allows unless `sandbox.autoAllowBashIfSandboxed: true`. (3) A hook printing `"decision": "block"` blocks in more cases; re-run hook smoketests after upgrading. All are settings.json changes, which the routine may not touch.
+- revisit_if: n/a.
+
+### Claude Sonnet 4.5 API retirement 2026-11-30 (unverified, tracker only)
+- status: proposed
+- class: C
+- source: secondary pricing trackers, 2026-11-17
+- what: One tracker says `claude-sonnet-4-5-20250929` retires 2026-11-30 (replacement `claude-sonnet-5-5`). Grep local configs for the old id and confirm on the official deprecations page.
 - revisit_if: n/a.
 
 ## Rejected
