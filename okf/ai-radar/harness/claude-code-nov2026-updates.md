@@ -5,7 +5,7 @@ description: "v2.1.323-326 added: sandbox auto-allow now opt-in, scheduled tasks
 tags: [claude-code, hooks, mcp, loop, changelog]
 timestamp: 2026-11-17T00:00:00Z
 resource: https://code.claude.com/docs/en/changelog
-status: current
+status: superseded
 supersedes: [harness/claude-code-oct2026-updates]
 ---
 

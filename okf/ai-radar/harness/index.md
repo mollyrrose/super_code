@@ -27,3 +27,4 @@ Claude Code / hook / skill / MCP capability changes and harness-level patterns.
 - [spec-driven-dev-tooling](/harness/spec-driven-dev-tooling.md) — github/spec-kit and Fission-AI/OpenSpec, two large spec-driven-development toolkits for coding agents
 - [jetbrains-thinkrail](/harness/jetbrains-thinkrail.md) — JetBrains incubator IDE wrapping the pi coding agent, with a living-specs (SPEC.md) system
 - [ai-design-slop-skills](/harness/ai-design-slop-skills.md) — Nutlope/hallmark + pbakaus/impeccable "anti-AI-slop" design skills; impeccable's live mode discloses a permission-check bypass (unverified)
+- [claude-code-dec2026-updates](/harness/claude-code-dec2026-updates.md) — v2.1.333-2.1.347: Interrupt hook, hooks get model/context size, auto-mode hook-approval limits, sandbox credential isolation, cloud scheduled-task retries

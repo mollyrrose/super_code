@@ -2,7 +2,7 @@
 type: Queue
 title: AI Radar — adoption queue
 description: Findings that should change this repo, with status. The routine's Adopt step reads and updates this file; the user approves/rejects by editing status.
-timestamp: 2026-11-17T00:00:00Z
+timestamp: 2026-12-15T00:00:00Z
 ---
 
 # Adoption queue
@@ -126,22 +126,29 @@ the user. To approve or reject, change `status:` and optionally add `reason:`.
 ### /loop keepalive in loop-based workflows
 - status: proposed
 - class: C
-- source: [harness/claude-code-nov2026-updates](/harness/claude-code-nov2026-updates.md)
+- source: [harness/claude-code-nov2026-updates](/harness/claude-code-nov2026-updates.md) (superseded by dec2026 entry)
 - what: Claude Code 2.1.319 ends self-paced /loop when a turn does not reschedule. If any local loop/until workflow relied on that, set `CLAUDE_CODE_LOOP_KEEPALIVE=1` in settings env (settings.json is off-limits to the routine).
 - revisit_if: n/a.
 
 ### Claude Code 2.1.325/2.1.326 permission and hook changes
 - status: proposed
 - class: C
-- source: [harness/claude-code-nov2026-updates](/harness/claude-code-nov2026-updates.md)
+- source: [harness/claude-code-nov2026-updates](/harness/claude-code-nov2026-updates.md) (superseded by dec2026 entry)
 - what: (1) Scheduled tasks and `/loop` now ask before running a skill with `allowed-tools` or hooks; unattended routines may stall unless `Skill(name)` is in `permissions.allow`. (2) Sandboxed Bash no longer auto-allows unless `sandbox.autoAllowBashIfSandboxed: true`. (3) A hook printing `"decision": "block"` blocks in more cases; re-run hook smoketests after upgrading. All are settings.json changes, which the routine may not touch.
 - revisit_if: n/a.
 
-### Claude Sonnet 4.5 API retirement 2026-11-30 (unverified, tracker only)
+### Claude Sonnet 4.5 API retirement 2026-11-30 (now retired)
 - status: proposed
 - class: C
-- source: secondary pricing trackers, 2026-11-17
-- what: One tracker says `claude-sonnet-4-5-20250929` retires 2026-11-30 (replacement `claude-sonnet-5-5`). Grep local configs for the old id and confirm on the official deprecations page.
+- source: claude.com/changelog (Sonnet 4.5 retired entry), platform.claude.com model-deprecations, 2026-12-15
+- what: `claude-sonnet-4-5-20250929` is retired as of 2026-11-30 (replacement `claude-sonnet-5-5`); API calls now error. Grep local configs/projects for the old id and migrate.
+- revisit_if: n/a.
+
+### Claude Code Dec 2026 permission/hook changes
+- status: proposed
+- class: C
+- source: [harness/claude-code-dec2026-updates](/harness/claude-code-dec2026-updates.md)
+- what: (1) Accept-edits/headless runs need `Bash(mv *)`; (2) `Bash(rm *)`/`Bash(sed *)` no longer cover `xargs`; (3) sandbox no longer reads SSH/cloud logins by default; (4) hooks now get `model` and `context_window_size` (could simplify `context_budget_gate.py`); (5) on Windows, PreToolUse hooks that double backslashes are now refused. All local settings.json / script changes.
 - revisit_if: n/a.
 
 ## Rejected

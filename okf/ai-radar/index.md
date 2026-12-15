@@ -32,7 +32,7 @@ projects run (anonymous) are in [watchlist.md](/watchlist.md).
 - [models/deepseek-v4-1-flash](/models/deepseek-v4-1-flash.md) — DeepSeek's current default; supersedes v4-pro; unverified
 - [knowledge/graphify](/knowledge/graphify.md) — same project as this repo's own `graphifyy` dependency; claimed ~142k stars unverified, supply-chain gap flagged (audited 0.8.x vs. shipped 0.9.102)
 - [devsec-tools/skillspector-nvidia](/devsec-tools/skillspector-nvidia.md) — NVIDIA's agent-skill security scanner; directly relevant to this project's own "skillspector" references
-- [harness/claude-code-oct2026-updates](/harness/claude-code-oct2026-updates.md) — latest official Claude Code harness changes (v2.1.295-2.1.318)
+- [harness/claude-code-dec2026-updates](/harness/claude-code-dec2026-updates.md) — latest official Claude Code harness changes (v2.1.333-2.1.347)
 - [harness/ecc-agent-harness](/harness/ecc-agent-harness.md) — plugin already installed in this project; v2.2.3, star count still unverified/inflated-pattern
 - [agent-tooling/trending-skillpack-star-inflation-pattern](/agent-tooling/trending-skillpack-star-inflation-pattern.md) — lint caution: multiple trending skill-pack repos now show identical 312.1k star counts despite different commit depths
 - [harness/spec-driven-dev-tooling](/harness/spec-driven-dev-tooling.md) — github/spec-kit vs. Fission-AI/OpenSpec, both trending
