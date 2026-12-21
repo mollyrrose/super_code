@@ -6,12 +6,36 @@ Global user instructions for Claude Code sessions.
 model: claude-opus-4-7
 thinking: enabled
 
-# GLM (z.ai) — alternate model provider (groundwork; no API key yet)
+# API keys inventory (where every provider key lives)
+
+All provider keys are USER environment variables (HKCU\Environment), so every
+new shell and every Claude Code window (plus its hooks, skills and subagents)
+inherits them. Values never go into a tracked file. Rotate with `setx NAME "<key>"`
+and restart the windows that should see the new value.
+
+| Env var | Provider | Used by |
+|---|---|---|
+| `ZAI_API_KEY` | z.ai (GLM) | `claude-glm.ps1` launcher |
+| `GEMINI_API_KEY` | Google Gemini | hc project (HU course TTS) |
+| `OPENAI_API_KEY` | OpenAI | qRev/qPlan cross-model critics |
+| `DEEPSEEK_API_KEY` | DeepSeek | qRev Codex Challenge fallback |
+| `FAL_KEY` | fal.ai | installed, unused (see fal.ai section) |
+
+GOTCHA: `~/.claude/settings.json` `env` ALSO carries `OPENAI_API_KEY` and
+`DEEPSEEK_API_KEY`, and inside Claude Code that copy OVERRIDES the user env var.
+On 2026-12-21 it still held the old empty DeepSeek key (...bc02) while the user
+env var had the funded one -- synced (backup `settings.json.bak.pre-deepseek-sync`).
+When rotating either key, update BOTH places, or delete the settings.json copy so
+the env var is the single source. Presence check without printing a value:
+`[bool][Environment]::GetEnvironmentVariable('ZAI_API_KEY','User')`.
+
+# GLM (z.ai) — alternate model provider (key present since 2026-12-21)
 
 z.ai serves the GLM models behind an Anthropic-compatible endpoint, so Claude
 Code can run on GLM by pointing its base URL + auth token at z.ai instead of
-Anthropic. This is set up but DORMANT: there is no z.ai API key yet, so nothing
-below is active until a key exists. Source: https://docs.z.ai/devpack/quick-start
+Anthropic. The key is set (2026-12-21) in the `ZAI_API_KEY` user env var, so the
+launcher below works; a normally launched `claude` is unaffected. Source:
+https://docs.z.ai/devpack/quick-start
 
 How it actually works (read before assuming `/model` alone does it): the
 `/model` picker switches between the models the *current endpoint* exposes; it
@@ -20,9 +44,10 @@ endpoint configured via environment variables. The ready-made launcher does
 this: `D:\Projects\super_code\scripts\claude-glm.ps1` (also copied to
 `~/.claude/scripts\claude-glm.ps1`).
 
-To activate when the key arrives:
-1. Put the key in your shell, never in a tracked file: `$env:ZAI_API_KEY = "<key>"`
-   (or persist it once with `setx ZAI_API_KEY "<key>"`).
+To use it:
+1. The key already lives in the `ZAI_API_KEY` user env var (never in a tracked
+   file). Rotate with `setx ZAI_API_KEY "<key>"`; windows opened before a change
+   need a restart to see it.
 2. Run `claude-glm.ps1` from any project. That session talks to GLM; a normally
    launched `claude` stays on Anthropic Opus.
 

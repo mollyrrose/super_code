@@ -105,7 +105,10 @@ so the repo is machine-agnostic and the username is never published.
   mirror MUST redact every key value to `[REDACTED — ...]` before committing.
   GitHub push-protection will (correctly) block a push that contains a real
   key, so redacting is mandatory, not optional. When re-syncing the mirror,
-  re-run the redaction every time.
+  re-run the redaction every time. `ZAI_API_KEY`, `GEMINI_API_KEY` and
+  `FAL_KEY` live ONLY in user env vars; the full key inventory (which var,
+  which provider, the settings.json override gotcha) is in
+  `home_dotclaude/CLAUDE.md` under "API keys inventory".
 
 ## How to run / test
 
