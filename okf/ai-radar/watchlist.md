@@ -37,6 +37,10 @@ checked by the local `/radar-scan`, not here.
 | expo | 57.0.4 | npm | 2026-11-04 |
 | react-native | 0.86.0 | npm | 2026-11-04 |
 | inngest | ^4.12.1 | npm | 2026-11-04 |
+| frappe/erpnext | v15 | docker | 2026-11-25 |
+| mariadb | 10.6 (+ 10.11 on one instance since 2026-11-26, version-floor bump for a dependent app) | docker | 2026-11-26 |
+| vite | ? | npm | 2026-11-25 |
+| recharts | ? | npm | 2026-11-25 |
 | timescale/timescaledb | latest (floating tag) | docker | 2026-11-04 |
 | clickhouse | ? | docker | 2026-11-04 |
 | questdb | ? | docker | 2026-11-04 |
@@ -50,3 +54,10 @@ checked by the local `/radar-scan`, not here.
 | deepseek-v4-pro | model id | model | 2026-11-04 |
 | mixtral:8x22b | model id (ollama) | model | 2026-11-04 |
 | claude-opus-5-5 / claude-sonnet-5-5 / claude-haiku-5-5 | model id | model | 2026-11-04 |
+| gemini-2.5-pro-tts | model id | model | 2026-11-25 |
+| fal-client | 1.0.3 | pypi | 2026-11-25 |
+| @fal-ai/client | ^1.11.0 | npm | 2026-11-25 |
+| qwen2.5:7b-instruct | ollama tag | LLM model | 2026-11-25 |
+| pypdf | >=5.0 | python package | 2026-11-25 |
+| ghcr.io/ggml-org/llama.cpp:server | server-b13258 | container image | 2026-12-14 |
+| ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF (IQ3_XXS + ngram Q8_0) | unpinned (HF main) | LLM model | 2026-12-14 |
