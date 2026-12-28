@@ -1,0 +1,16 @@
+{
+  "agents": {
+    "free": {
+      "description": "Free-model runner: OpenCode Zen free tier, no API key needed. Same persona chain as V; pick it when cost matters more than muscle.",
+      "mode": "all",
+      "model": "opencode/deepseek-v4.1-flash-free"
+    }
+  },
+  "agent": {
+    "free": {
+      "description": "Free-model runner: OpenCode Zen free tier, no API key needed. Same persona chain as V; pick it when cost matters more than muscle.",
+      "mode": "all",
+      "model": "opencode/deepseek-v4.1-flash-free"
+    }
+  }
+}

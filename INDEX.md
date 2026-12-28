@@ -72,6 +72,12 @@ rules in `CLAUDE.md`. Editing here changes how every Claude Code session behaves
   worth version-tracking: `CLAUDE.md` and `settings.json`. The live files stay
   outside the repo; these are copies kept in sync by hand when the config
   changes.
+- `opencode-v-kit/` — the OpenCode half of the setup, installable from the repo:
+  `Setup.bat` installs the chain-forge persona engine (V) into
+  `~/.config/opencode`; `lib\free-models.ps1` adds the zero-cost lane (an agent
+  called `free` bound to an `opencode/*-free` Zen model - no API key), with
+  `-Action enable|disable|list|set|verify [-Live]`. Details: its own `README.md`;
+  install steps: `INSTALL.md` -> "OpenCode side".
 - `docs/decisions/log.md` — decision log (ADR-style).
 - `docs/crush-vs-claude-code.md` — honest Crush (charmbracelet/crush) analysis +
   how it's wired here (secondary tool on the local llama.cpp model; `crush.json`

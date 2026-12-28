@@ -15,6 +15,10 @@ super_code/
 - LICENSE                            (Apache 2.0, inherited from upstream Hermes)
 - home_dotclaude/
    - CLAUDE.md                       (versioned mirror of ~/.claude/CLAUDE.md, the global rules)
+- opencode-v-kit/                    (OpenCode installer: V persona engine + free-model lane)
+   - Setup.bat                       (one operator file: install / repair / revert / free models)
+   - lib/free-models.ps1             (agent `free` on opencode/*-free, no API key)
+   - forge/                          (persona, chain, agents, plugin payload)
 - scripts/
    - statusline_with_weekly.js       (custom statusline, install to ~/.claude/scripts/)
 - hermes-agent/

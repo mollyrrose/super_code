@@ -37,6 +37,30 @@ username is ever hardcoded in either):
 See `exclude/windows_reinstall_backup/RESTORE_GUIDE.md` for the full restore
 walkthrough (Python/Node install, plugin install, verification steps).
 
+## OpenCode side: the V persona kit + free models
+
+The repo also carries the **OpenCode** half of the setup in `opencode-v-kit/`
+(chain-forge persona engine for V, plus the free-model lane). It installs into
+`~/.config/opencode` and is independent of the Claude Code hooks above.
+
+```powershell
+# 1. full install (backup -> files -> config -> restart). Menu: key 1.
+<repo-root>\opencode-v-kit\Setup.bat
+
+# 2. free models: an agent called `free` on the OpenCode Zen free tier
+#    (opencode/*-free + opencode/big-pickle, no API key needed).
+powershell -File <repo-root>\opencode-v-kit\lib\free-models.ps1 -Action enable
+powershell -File <repo-root>\opencode-v-kit\lib\free-models.ps1 -Action verify -Live
+
+# 3. use it
+opencode run --agent free "summarise this repo"
+opencode run --model opencode/big-pickle "..."
+```
+
+`-NoFreeModels` on `lib\install.ps1` skips step 2. Rollback: menu **F** -> D
+(removes only the `free` agent), or menu **8** (full kit revert, which strips it
+too). Details: `opencode-v-kit\README.md`.
+
 ## Keep the repo current (existing machine)
 
 After changing `~/.claude/settings.json` or `~/.claude/CLAUDE.md`:
