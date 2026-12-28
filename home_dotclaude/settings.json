@@ -160,6 +160,7 @@
   },
   "effortLevel": "xhigh",
   "autoUpdatesChannel": "latest",
+  "minimumVersion": "2.1.354",
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
