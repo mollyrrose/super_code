@@ -45,11 +45,13 @@ MAX_INJECTED_CHARS = 1400
 
 # Injected every turn - no exceptions. Keep short so it never crowds the skill hint.
 STANDING_DISCIPLINE = (
-    "[MANDATORY STANDING DISCIPLINE - every turn, no exceptions]\n"
+    "[MANDATORY STANDING DISCIPLINE - every turn]\n"
     "TOKENJUICE: pipe ALL Bash/PowerShell cmds -> "
     "python ~/.claude/scripts/tokenjuice.py -- <cmd>; "
     "big blobs -> tokenjuice_condense.py --file <path>. "
-    "No exceptions except interactive cmds and exact-byte-required cmds.\n"
+    "Skip ONLY: interactive/TTY, exact-byte-required, version checks, "
+    "silent mutators (cp/mv/git add/git commit), cat of one known few-KB state file. "
+    "Lists/diffs/logs/builds/tests/installs/network/search: always pipe.\n"
     "QREV FLEET: /qRev = exactly 15 parallel agents per pass x 3 passes. "
     "Dispatching fewer is a VIOLATION. No sparing, no shortcuts, no exceptions."
 )

@@ -628,10 +628,15 @@ model applies them continuously without being asked. In priority order:
   2. Pipe ALL Bash/PowerShell commands through tokenjuice -- no pre-screening,
      no "this looks small so I skip it":
      `python ~/.claude/scripts/tokenjuice.py -- <command>`
-     Exceptions (SHORT list): interactive commands (would break TTY), commands
-     where EXACT bytes are required by the caller, trivial one-word outputs like
-     `echo ok`. Everything else: pipe it. The user explicitly required this after
-     repeated "use tokenjuice!!!" reminders. Default = pipe; skip = explicit reason.
+     Exceptions (FIXED list, decided by command type, never by "looks small"):
+     interactive commands (would break TTY), commands where EXACT bytes are
+     required by the caller, version checks (`claude --version`), silent
+     mutators (`cp`, `mv`, `git add`, `git commit`), and `cat` of ONE known
+     few-KB state file. Everything else -- listings, diffs, logs, builds, tests,
+     installs (`npm install`!), network calls, searches -- pipe it. Why the list
+     (2026-12-28): measured ~0.6 s wrapper cost per call vs 2-3% savings on tiny
+     output; the list is closed so it cannot reopen the old "only the noisy
+     ones" loophole the user had to correct with repeated "use tokenjuice!!!".
   3. Condense any BIG structured/prose blob before reading it whole or handing
      it to an agent: `python ~/.claude/scripts/tokenjuice_condense.py --file
      <path>`, or `tokenjuice --condense -- <command>`. Measured 37-69% on
