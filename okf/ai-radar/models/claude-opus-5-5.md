@@ -5,7 +5,7 @@ description: Anthropic's current flagship — first model in the new Claude 5.5 
 tags: [anthropic, claude, opus, flagship, release]
 timestamp: 2026-11-04T00:00:00Z
 resource: https://www.anthropic.com/claude-opus-5-5
-status: current
+status: superseded
 supersedes: [models/claude-opus-5]
 ---
 

@@ -12,6 +12,8 @@ Claude Code / hook / skill / MCP capability changes and harness-level patterns.
 
 ## Entries
 
+- [claude-code-dec2026-late-updates](/harness/claude-code-dec2026-late-updates.md) - v2.1.348-358 (hooks attachments, mcp_tool onFailure, MCP param rules, Opus/Sonnet 5.6 defaults)
+
 - [claude-code-oct2026-updates](/harness/claude-code-oct2026-updates.md) — fork subagents on by default outside the terminal, new agent.spawn/prompt.change hooks, MCP tool-description/version negotiation changes, idle compaction (v2.1.295-v2.1.318)
 - [claude-code-aug2026-updates](/harness/claude-code-aug2026-updates.md) — superseded by claude-code-oct2026-updates
 - [claude-code-skill-doctor](/harness/claude-code-skill-doctor.md) — new /skill-doctor command audits skill usage and context cost

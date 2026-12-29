@@ -2,7 +2,7 @@
 type: Runbook
 title: AI Radar — routine runbook (self-updating)
 description: The canonical instructions for the weekly AI Radar routine. The cloud trigger prompt only says "read this file and follow it", so the routine improves itself by editing the TUNABLE sections below.
-timestamp: 2026-12-15T00:00:00Z
+timestamp: 2026-12-29T00:00:00Z
 self_improve: on        # off = sweep + lint only (no Adopt step, no self-tuning)
 max_adoptions_per_run: 2
 max_stale_refresh_per_run: 8
@@ -176,3 +176,4 @@ agent-tooling 120d.
   authentication_failed` (org had disabled subscription access for Claude Code);
   if the previous `log.md` entry is >10 days old, say so first in the report.
 - 2026-12-15: changelog page is 1.6M chars; WebFetch with offset 100000 steps reads the next 100k (newest-first), versions can be missing from excerpts. Previous run was 28 days earlier (2026-11-17): a skipped week or more.
+- 2026-12-29: platform.claude.com/docs/en/models/overview fetches fine and is the primary source for model ids/prices; WebFetch of the changelog with offset 100000 only returned breaking-change notes for older versions, so read just the first page for new versions. Step 1c watchlist still skipped (effort budget); schedule it when a run has spare budget.

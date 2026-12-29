@@ -12,6 +12,9 @@ Releases, price, limits, capability changes for Claude / OpenAI / GLM and peers.
 
 ## Entries
 
+- [claude-opus-5-6](/models/claude-opus-5-6.md) - current Anthropic flagship Opus (2026-12-21), $4/$20, supersedes opus-5-5
+- [claude-sonnet-5-6](/models/claude-sonnet-5-6.md) - current Anthropic mid-tier (2026-12-21), $2/$10, supersedes sonnet-5-5
+
 - [claude-opus-5-5](/models/claude-opus-5-5.md) — current Anthropic flagship; supersedes opus-5; 20% cheaper, claims near-Fable-5.1 performance
 - [gpt-6-astra](/models/gpt-6-astra.md) — OpenAI's current flagship; supersedes gpt-5-6; 1.05M context, tiered long-context pricing
 - [gpt-5-6](/models/gpt-5-6.md) — superseded 2026-09-03/04 by gpt-6-astra

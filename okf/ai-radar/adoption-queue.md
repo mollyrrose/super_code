@@ -2,7 +2,7 @@
 type: Queue
 title: AI Radar — adoption queue
 description: Findings that should change this repo, with status. The routine's Adopt step reads and updates this file; the user approves/rejects by editing status.
-timestamp: 2026-12-15T00:00:00Z
+timestamp: 2026-12-29T00:00:00Z
 ---
 
 # Adoption queue
@@ -117,8 +117,8 @@ the user. To approve or reject, change `status:` and optionally add `reason:`.
 - revisit_if: n/a.
 
 ### Update model-id list in tiering doc for claude-fable-5-2
-- status: proposed
-- class: C
+- status: branch-pushed (2026-12-29: `radar/adopt-2026-12-29-model-ids` updates the repo mirror `home_dotclaude/CLAUDE.md` to opus-5-6 / sonnet-5-6 / fable-5-2; the live `~/.claude/CLAUDE.md` still needs the same one-line edit locally)
+- class: A
 - source: [models/claude-fable-5-2](/models/claude-fable-5-2.md)
 - what: Local `~/.claude/CLAUDE.md` and `home_dotclaude/CLAUDE.md` "Subagent model routing" should list `claude-fable-5-2`. Cloud cannot see the local file; one-line ask.
 - revisit_if: n/a.
@@ -149,6 +149,20 @@ the user. To approve or reject, change `status:` and optionally add `reason:`.
 - class: C
 - source: [harness/claude-code-dec2026-updates](/harness/claude-code-dec2026-updates.md)
 - what: (1) Accept-edits/headless runs need `Bash(mv *)`; (2) `Bash(rm *)`/`Bash(sed *)` no longer cover `xargs`; (3) sandbox no longer reads SSH/cloud logins by default; (4) hooks now get `model` and `context_window_size` (could simplify `context_budget_gate.py`); (5) on Windows, PreToolUse hooks that double backslashes are now refused. All local settings.json / script changes.
+- revisit_if: n/a.
+
+### Move the routine trigger to claude-sonnet-5-6
+- status: proposed
+- class: C
+- source: [models/claude-sonnet-5-6](/models/claude-sonnet-5-6.md)
+- what: Sonnet 5.6 ($2/$10, id `claude-sonnet-5-6`) is on the official models page; the trigger is on `claude-sonnet-5-5`. Same price. Update the trigger model if desired.
+- revisit_if: n/a.
+
+### Claude Code 2.1.348-358 hook/permission notes
+- status: proposed
+- class: C
+- source: [harness/claude-code-dec2026-late-updates](/harness/claude-code-dec2026-late-updates.md)
+- what: `disableAllHooks` in user settings now overrides project settings; `git status/diff/log` ask in auto mode outside the repo (may stall unattended runs); optional MCP-parameter deny rules. All settings.json, so local only. Re-run hook smoketests after upgrading.
 - revisit_if: n/a.
 
 ## Rejected

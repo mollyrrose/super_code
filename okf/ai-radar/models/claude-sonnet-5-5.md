@@ -5,7 +5,7 @@ description: Anthropic's current mid-tier model — second in the Claude 5.5 fam
 tags: [anthropic, claude, sonnet, mid-tier, release]
 timestamp: 2026-11-04T00:00:00Z
 resource: https://www.anthropic.com/claude-sonnet-5-5
-status: current
+status: superseded
 supersedes: [models/claude-sonnet-5]
 ---
 

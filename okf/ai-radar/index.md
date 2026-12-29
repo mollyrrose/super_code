@@ -24,6 +24,10 @@ projects run (anonymous) are in [watchlist.md](/watchlist.md).
 
 ## Entries (curated highlights)
 
+- [models/claude-opus-5-6](/models/claude-opus-5-6.md) - current Anthropic flagship Opus (2026-12-21); supersedes opus-5-5
+- [models/claude-sonnet-5-6](/models/claude-sonnet-5-6.md) - current Anthropic mid-tier; supersedes sonnet-5-5
+- [harness/claude-code-dec2026-late-updates](/harness/claude-code-dec2026-late-updates.md) - v2.1.348-358
+
 - [models/claude-opus-5-5](/models/claude-opus-5-5.md) — current Anthropic flagship; supersedes opus-5; 20% cheaper, near-Fable-5.1 performance
 - [models/claude-sonnet-5-5](/models/claude-sonnet-5-5.md) — current Anthropic mid-tier; supersedes sonnet-5 (the model this session itself still runs on)
 - [models/claude-haiku-5-5](/models/claude-haiku-5-5.md) — low-cost tier, last of the Claude 5.5 family; ship date unverified
