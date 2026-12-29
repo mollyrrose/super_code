@@ -80,7 +80,7 @@
           {
             "type": "command",
             "command": "\"[PY]\" \"C:\\Users\\[USER]\\.claude\\scripts\\hook_dispatch.py\" UserPromptSubmit",
-            "timeout": 20
+            "timeout": 30
           }
         ]
       }
