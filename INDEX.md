@@ -82,6 +82,9 @@ rules in `CLAUDE.md`. Editing here changes how every Claude Code session behaves
 - `docs/crush-vs-claude-code.md` — honest Crush (charmbracelet/crush) analysis +
   how it's wired here (secondary tool on the local llama.cpp model; `crush.json`
   gitignored, template `crush.json.example`, notes in `CRUSH.md`).
+- `docs/pentest-break-backends.md` — how to run the three `/pentest-break`
+  exploitation backends (PentAGI, Strix, Artex) installed under `~/.claude/tools/`
+  — prereqs, start/stop, OpenAI `gpt-5.5` wiring, host-coverage limits.
 - `docs/base44-handoff.md` — free-path runbook for editing Base44 apps as code
   from Claude Code (base44 CLI + official `base44-*` skills; `base44 login` + docs
   MCP are user-run steps).
