@@ -1304,6 +1304,23 @@ claiming all six cards.
 Kill switch: stop using it -- nothing here runs automatically. Delete
 `~/.claude/scripts/rig_ssh.py` to remove the password fallback.
 
+## Video editing and music (default tools)
+
+- **Video editing -> Concat** (`mcp__concat__*`, user-scope MCP server): cutting,
+  joining clips, titles, captions, music tracks, effects, export. Save the project
+  so it can be edited later.
+- **Simple one-step operations -> ffmpeg**: resize, convert, extract audio, probe.
+- An explicit tool request from the user wins over both.
+- Concat only reaches files under `D:\Projects`. If the source is elsewhere, copy it
+  into the project's gitignored scratch folder; never edit the original.
+- Verify every export: duration, audio stream when expected, and look at a frame.
+- **Music -> ACE Music** (`acemusic`), only when the user asks for generated music:
+  slow, holds about 9 GB RAM. Check free RAM first and run `acemusic service stop`
+  afterwards. Never use its paid online mode without an explicit ask.
+
+Guide: `D:\Projects\super_code\docs\media-tools.md`. Kill switch: delete this
+section; `claude mcp remove concat -s user`.
+
 ## Skills index and routing
 
 The skills below are always present in this setup and should be invoked via the Skill tool when their trigger fires. Auto-discovery already resolves them, but pinning the routing here guarantees Claude prefers the skill over an ad-hoc response.
