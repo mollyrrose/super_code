@@ -3,6 +3,13 @@
 Newest entry on top. One short ADR-style entry per non-trivial / hard-to-reverse
 decision. See `~/.claude/CLAUDE.md` "Decision log" for the format.
 
+### 2026-12-31 - Concat for video, ACE Music for music; four other repos skipped
+Decision: Installed Concat 0.2.15 (user-scope MCP server) and ACE Music 0.4.4 (CLI + plugin) as separate local tools. Skipped open-codesign, SurfSense and OpenMausBot; Yogurt stays optional; the hc chat engine is kept.
+Why: These two fill a gap the setup had, run locally without per-call cost, and passed an end-to-end test (generated 30 s song used as the soundtrack of an exported 1080p video). skillspector blocked both at 100/CRITICAL; sampled findings were judged false positives and the owner overrode the block.
+Rejected alternatives: Integrating all six repos (the others overlap with existing tools or were not a better fit); paid cloud generation such as fal.ai (cost).
+Revisit if: ACE Music stays at 10+ minutes per song or its roughly 9 GB RAM use keeps disturbing other windows; or a licence limit is reached.
+Guide: `docs/media-tools.md`.
+
 ### 2026-10-28 - pentest_break_policy.py gets 4 scope types (host/segment/ssid/hashfile), not a flat tool-exclusion list
 Decision: extended the single-host-only authorization gate with four disjoint
 scope types, each pinned to the tool category that actually matches its blast

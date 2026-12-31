@@ -85,6 +85,9 @@ rules in `CLAUDE.md`. Editing here changes how every Claude Code session behaves
 - `docs/pentest-break-backends.md` — how to run the three `/pentest-break`
   exploitation backends (PentAGI, Strix, Artex) installed under `~/.claude/tools/`
   — prereqs, start/stop, OpenAI `gpt-5.5` wiring, host-coverage limits.
+- `docs/media-tools.md` — how to run the local video editor (Concat, MCP server
+  `concat`) and music generator (ACE Music CLI/plugin): limits, measured speed and
+  memory use, licences, uninstall.
 - `docs/base44-handoff.md` — free-path runbook for editing Base44 apps as code
   from Claude Code (base44 CLI + official `base44-*` skills; `base44 login` + docs
   MCP are user-run steps).
