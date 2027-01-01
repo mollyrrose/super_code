@@ -330,6 +330,26 @@ cold and ~0.6s warm.
 Kill switch: `PROC_REGISTRY_DISABLE=1` (`run` still executes, unregistered; all
 else no-op), or delete `~/.claude/.proc_registry/`. Nothing runs automatically.
 
+## Never-started orphan reaper (reap_never_started.py) -- hourly scheduled task
+
+`scripts/reap_never_started.py` (installed to `~/.claude/scripts/`, smoketest
+`reap_never_started_smoketest.py`) closes processes that Windows created
+suspended but that never ran: one suspended thread, zero CPU time, dead parent,
+older than 60 minutes, confirmed in two samples. A timeout inside the stuck
+program cannot help, because none of its code ever ran. Running or idle programs
+never match. ESET and Malwarebytes processes are always spared (owner's rule).
+
+The task `ClaudeReapNeverStarted` runs it hourly with `--yes` (approved by the
+owner 2027-01-01); register it with `scripts/install_reap_task.ps1`. Without
+`--yes` the script only lists. Log: `~/.claude/logs/reap_never_started.jsonl`.
+
+It bounds the pile-up, it does not fix the cause. The cause is unproven: Docker,
+Edge and Brave children get stuck too, so it is not specific to Claude Code. The
+main suspect is Windhawk, whose DLL is loaded into processes system-wide.
+
+Kill switch: `Disable-ScheduledTask ClaudeReapNeverStarted`, or the user env var
+`REAP_NEVER_STARTED_DISABLE=1`.
+
 ## Token compression layer (tokenjuice)
 
 `scripts/tokenjuice.py` (installed to `~/.claude/scripts/`, smoketest
